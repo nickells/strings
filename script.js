@@ -17,6 +17,11 @@ const tension = x => {
   return Math.sqrt(mag) * sign * K
 }
 
+const mapToSin = ( x, total) => {
+  const complete = Math.PI / 2
+  return Math.sin((x / total) * complete)
+}
+
 class String {
    constructor(){
      this.vel = [0, 0]
@@ -24,20 +29,22 @@ class String {
      this.pos = [250, 0]
      this.length = 500
      this.contact = [0, 250] // relative to string
+     this.gripping = false
+     this.rest = [...this.contact] // initially
      
      this.top = document.createElementNS("http://www.w3.org/2000/svg", 'line')
      this.bottom = document.createElementNS("http://www.w3.org/2000/svg", 'line')
      this.top.style = "stroke:rgb(0,0,255);stroke-width:2"
      this.bottom.style = "stroke:rgb(255,0,0);stroke-width:2"
 
-     this.renderPull()
+     this.render()
      
      
      $scene.appendChild(this.top)
      $scene.appendChild(this.bottom)
   }
   
-  renderPull(){
+  render(){
      this.top.setAttribute('x1', this.pos[0])
      this.top.setAttribute('y1', this.pos[1])
 
@@ -52,18 +59,32 @@ class String {
   }
   
   grip(x,y) {
+    if (!this.gripping) this.gripping = true
     const diffX = x - this.pos[0]
     const diffY = y - this.pos[1]
     this.contact = [tension(diffX), diffY]
   }
   
   release() {
-    let rest = [
-    if (this.contact[0] > 
+    this.gripping = false
+    
+    // let rest = [
+    // if (this.contact[0] > 
   }
   
   update(){
-    this.renderPull() 
+    if (!this.gripping) {
+      this.acc = [this.rest[0] - this.contact[0], this.rest[1] - this.contact[1]]
+      
+      
+      this.contact[0] += this.vel[0]
+      this.contact[1] += this.vel[1]
+      
+      this.vel[0] += this.acc[0]
+      this.vel[1] += this.acc[1]
+    
+    }
+    this.render() 
   }
   
 }
