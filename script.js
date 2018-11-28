@@ -108,14 +108,12 @@ let startX = 0
 
 
 const onMouseDown = e=> {
-  console.log('down')
   let X = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX
   startX = X
   isGripping = true
 }
 
 const onMouseUp = e=> {
-  console.log('up')
   isGripping = false
   strings.forEach(str => str.release())
 }
@@ -123,16 +121,13 @@ const onMouseUp = e=> {
 const onMouseMove = e => {
   let X = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX
   let Y = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY
-  console.log(X, Y)
   if (isGripping) {
     strings.forEach(str => {
       if (X > startX) {
-        console.log('right')
         if (X >= str.pos[0] && str.pos[0] > startX) {
           str.grip(X, Y)
         }
       } else if (X < startX) {
-        console.log('left')
         if (X <= str.pos[0] && str.pos[0] < startX) {
           str.grip(X, Y)
         }
