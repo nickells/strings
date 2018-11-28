@@ -77,7 +77,6 @@ class String {
   
   update(){
     if (!this.gripping) {
-      this.tick+=1
       
       let dx = this.rest[0] - this.contact[0]
       let dy = this.rest[1] - this.contact[1]
@@ -87,22 +86,20 @@ class String {
       const dirY = Math.sign(dy)
     
       
-//       let K = 0.01
+      let K = 0.00001
             
-//       let accX = 0.5 * K * Math.pow(dx, 2) * dirX
-//       let accY = 0
+      let accX = (0.5 * K * Math.pow(dx, 2) ) * dirX
+      let accY = 0
       
       
-//       this.acc = [accX, accY]
+      this.acc = [accX, accY]
 
-//       // We made it over the center so lets reduce the acceleration
-//       if (Math.sign(this.vel[0]) !== Math.sign(this.vel[0] + this.acc[0])) {
-//         this.cycles += 1
-//       }
-//       this.vel[0] += this.acc[0]
-//       this.vel[1] += this.acc[1]
-      
-      this.vel = [mapToSin(this.tick, dx), dy]
+      // We made it over the center so lets reduce the acceleration
+      if (Math.sign(this.vel[0]) !== Math.sign(this.vel[0] + this.acc[0])) {
+        this.cycles += 1
+      }
+      this.vel[0] += this.acc[0]
+      this.vel[1] += this.acc[1]
       
       console.log(this.vel[0])
       this.contact[0] += this.vel[0]
@@ -110,7 +107,6 @@ class String {
     }
     else {
       this.cycles = 1
-      this.tick = 1
     }
     this.render() 
   }
