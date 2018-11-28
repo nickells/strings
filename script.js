@@ -10,13 +10,20 @@ const $scene = document.getElementById('scene')
 
 console.log($scene)
 
+const tension = x => {
+  const K = 3
+  const sign = Math.sign(x)
+  const mag = Math.abs(x)
+  return Math.sqrt(mag) * sign * K
+}
+
 class String {
    constructor(){
      this.vel = [0, 0]
      this.acc = [0, 0]
-     this.pos = [200, 0]
+     this.pos = [250, 0]
      this.length = 500
-     this.contact = [0, 200] // relative to string
+     this.contact = [0, 250] // relative to string
      
      this.top = document.createElementNS("http://www.w3.org/2000/svg", 'line')
      this.bottom = document.createElementNS("http://www.w3.org/2000/svg", 'line')
@@ -44,16 +51,41 @@ class String {
      this.bottom.setAttribute('y2', this.length)
   }
   
-  onmouse(x,y) {
-    this.contact = [x - this.pos[0], y - this.pos[1]]
-    this.renderPull()
+  grip(x,y) {
+    const diffX = x - this.pos[0]
+    const diffY = y - this.pos[1]
+    this.contact = [tension(diffX), diffY]
+  }
+  
+  release() {
+    let rest = [
+    if (this.contact[0] > 
+  }
+  
+  update(){
+    this.renderPull() 
   }
   
 }
 
 
 const str = new String()
+let isGripping = false
 
-document.addEventListener('mousemove', e => {
-  str.onmouse(e.clientX, e.clientY)  
+document.addEventListener('mousedown', e=> {
+  isGripping = true
 })
+document.addEventListener('mouseup', e=> {
+  isGripping = false
+  str.release()
+})
+document.addEventListener('mousemove', e => {
+  if (isGripping) str.grip(e.clientX, e.clientY)  
+})
+
+function loop() {
+  str.update()
+  requestAnimationFrame(loop)
+}
+
+loop()
