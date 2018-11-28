@@ -86,7 +86,7 @@ class String {
       const dirY = Math.sign(dy)
     
       
-      let K = 0.00001
+      let K = 0.01 * (1 / Math.pow(this.cycles, 2))
             
       let accX = (0.5 * K * Math.pow(dx, 2) ) * dirX
       let accY = 0
