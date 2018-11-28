@@ -31,7 +31,7 @@ class String {
      this.gripping = false
      this.rest = [...this.contact] // initially
      
-     this.releasingTick = 0
+     this.cycles = 1
      
      this.top = document.createElementNS("http://www.w3.org/2000/svg", 'line')
      this.bottom = document.createElementNS("http://www.w3.org/2000/svg", 'line')
@@ -77,16 +77,15 @@ class String {
   
   update(){
     if (!this.gripping) {
-      this.releasingTick += 1
       
-      let dx = this.rest[0] - this.contact[0]
-      let dy = this.rest[1] - this.contact[1]
+      let dx = this.rest[0] - (this.contact[0])
+      let dy = this.rest[1] - (this.contact[1])
       
       const dirX = Math.sign(dx)
       const dirY = Math.sign(dy)
     
       
-      let K = 0.01
+      let K = 0.1
             
       let accX = 0.5 * K * Math.pow(dx, 2) * dirX
       let accY = 0
@@ -96,7 +95,7 @@ class String {
 
       // We made it over the center so lets reduce the acceleration
       if (Math.sign(this.vel[0]) !== Math.sign(this.vel[0] + this.acc[0])) {
-        console.log('flop')
+        this.cycles += 1
       }
       this.vel[0] += this.acc[0]
       this.vel[1] += this.acc[1]
@@ -105,7 +104,7 @@ class String {
       this.contact[0] += this.vel[0]
       this.contact[1] += this.vel[1]
     }
-    else this.releasingTick = 0
+    else this.cycles = 1
     this.render() 
   }
   
