@@ -32,6 +32,8 @@ class String {
      this.gripping = false
      this.rest = [...this.contact] // initially
      
+     this.releasingTick = 0
+     
      this.top = document.createElementNS("http://www.w3.org/2000/svg", 'line')
      this.bottom = document.createElementNS("http://www.w3.org/2000/svg", 'line')
      this.top.style = "stroke:rgb(0,0,255);stroke-width:2"
@@ -74,16 +76,23 @@ class String {
   
   update(){
     if (!this.gripping) {
-      this.acc = [this.rest[0] - this.contact[0], this.rest[1] - this.contact[1]]
+      this.releasingTick += 1
+      const dirX = Math.sign(this.rest[0] - this.contact[0])
+      const dirY = Math.sign(this.rest[1] - this.contact[1])
       
+      let accX = tension(this.rest[0] - this.contact[0]) / this.releasingTick
+      let accY = tension(this.rest[1] - this.contact[1])
+      
+      
+      this.acc = [accX, accY]
+      console.log(this.acc)
+      this.vel[0] += this.acc[0]
+      this.vel[1] += this.acc[1]
       
       this.contact[0] += this.vel[0]
       this.contact[1] += this.vel[1]
-      
-      this.vel[0] += this.acc[0]
-      this.vel[1] += this.acc[1]
-    
     }
+    else this.releasingTick = 0
     this.render() 
   }
   
