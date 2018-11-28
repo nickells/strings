@@ -10,10 +10,10 @@ const $scene = document.getElementById('scene')
 
 console.log($scene)
 
-const tension = (x, K = 3) => {
+const tension = (x, flexibility = 3) => {
   const sign = Math.sign(x)
   const mag = Math.abs(x)
-  return Math.sqrt(mag) * sign * K
+  return Math.sqrt(mag) * sign * flexibility
 }
 
 const mapToSin = ( x, total) => {
@@ -77,34 +77,41 @@ class String {
   
   update(){
     if (!this.gripping) {
+      this.tick+=1
       
-      let dx = this.rest[0] - (this.contact[0])
-      let dy = this.rest[1] - (this.contact[1])
+      let dx = this.rest[0] - this.contact[0]
+      let dy = this.rest[1] - this.contact[1]
+      
       
       const dirX = Math.sign(dx)
       const dirY = Math.sign(dy)
     
       
-      let K = 0.1
+//       let K = 0.01
             
-      let accX = 0.5 * K * Math.pow(dx, 2) * dirX
-      let accY = 0
+//       let accX = 0.5 * K * Math.pow(dx, 2) * dirX
+//       let accY = 0
       
       
-      this.acc = [accX, accY]
+//       this.acc = [accX, accY]
 
-      // We made it over the center so lets reduce the acceleration
-      if (Math.sign(this.vel[0]) !== Math.sign(this.vel[0] + this.acc[0])) {
-        this.cycles += 1
-      }
-      this.vel[0] += this.acc[0]
-      this.vel[1] += this.acc[1]
+//       // We made it over the center so lets reduce the acceleration
+//       if (Math.sign(this.vel[0]) !== Math.sign(this.vel[0] + this.acc[0])) {
+//         this.cycles += 1
+//       }
+//       this.vel[0] += this.acc[0]
+//       this.vel[1] += this.acc[1]
       
-  
+      this.vel = [mapToSin(this.tick, dx), dy]
+      
+      console.log(this.vel[0])
       this.contact[0] += this.vel[0]
       this.contact[1] += this.vel[1]
     }
-    else this.cycles = 1
+    else {
+      this.cycles = 1
+      this.tick = 1
+    }
     this.render() 
   }
   
