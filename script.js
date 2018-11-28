@@ -1,9 +1,3 @@
-/* If you're feeling fancy you can add interactivity 
-    to your site with Javascript */
-
-// prints "hi" in the browser's dev tools console
-console.log('hi');
-
 const $string = document.getElementsByClassName('string')[0]
 
 const $scene = document.getElementById('scene')
@@ -123,28 +117,30 @@ let startX = 0
 
 
 const onMouseDown = e=> {
-  console.log(e)
-  let X = e.touches ? e.touches[0].pageX : e.clientX
+  console.log('down')
+  let X = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX
   startX = X
   isGripping = true
 }
 
 const onMouseUp = e=> {
+  console.log('up')
   isGripping = false
   strings.forEach(str => str.release())
 }
 
 const onMouseMove = e => {
-  let X = e.touches ? e.touches[0].pageX : e.clientX
-  let Y = e.touches ? e.touches[0].pageX : e.clientY
+  let X = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX
+  let Y = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY
+  console.log(X, Y)
   if (isGripping) {
     strings.forEach(str => {
-      if (e.movementX > 0) {
+      if (X > startX) {
         console.log('right')
         if (X >= str.pos[0] && str.pos[0] > startX) {
           str.grip(X, Y)
         }
-      } else if (e.movementX < 0) {
+      } else if (X < startX) {
         console.log('left')
         if (X <= str.pos[0] && str.pos[0] < startX) {
           str.grip(X, Y)
@@ -159,9 +155,9 @@ const onMouseMove = e => {
 document.addEventListener('mousedown', onMouseDown) 
 document.addEventListener('touchstart', onMouseDown) 
 document.addEventListener('mouseup', onMouseUp)
-document.addEventListener('touchend', onMouseDown) 
+document.addEventListener('touchend', onMouseUp) 
 document.addEventListener('mousemove', onMouseMove)
-document.addEventListener('touchmove', onMouseDown) 
+document.addEventListener('touchmove', onMouseMove) 
 
 function loop() {
   strings.forEach(str => str.update())
