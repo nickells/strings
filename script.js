@@ -95,7 +95,7 @@ class String {
   
 }
 
-const STRINGS_COUNT = 16
+const STRINGS_COUNT = 10
 const w = 500
 const int = w / STRINGS_COUNT
 const strings = []
