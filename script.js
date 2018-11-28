@@ -22,10 +22,10 @@ const mapToSin = ( x, total) => {
 }
 
 class String {
-   constructor(){
+   constructor(pos = [250, 0]){
      this.vel = [0, 0]
      this.acc = [0, 0]
-     this.pos = [250, 0]
+     this.pos = pos
      this.length = 500
      this.contact = [0, 250] // relative to string
      this.gripping = false
@@ -64,8 +64,8 @@ class String {
     this.vel = [0, 0]
     if (!this.gripping) this.gripping = true
     const diffX = x - this.pos[0]
-    const diffY = y - (this.length / 2)
-    this.contact = [tension(diffX), tension(diffY)]
+    const diffY = y - this.pos[1]
+    this.contact = [tension(diffX), diffY]
   }
   
   release() {
@@ -89,7 +89,7 @@ class String {
       let K = 0.08
             
       let accX = (0.5 * K * Math.pow(dx, 2) ) * dirX
-      let accY = (0.5 * K * Math.pow(dy, 2) ) * dirY
+      let accY = 0
       
       const fr = 0.97
       
@@ -116,8 +116,14 @@ class String {
   
 }
 
-
-const str = new String()
+const STRINGS_COUNT = 16
+const w = 500
+const int = w / STRINGS_COUNT
+const strings = []
+for (let i = 1; i <= STRINGS_COUNT; i++) {
+  strings.push(new String([int * i, 0]))
+}
+const str = new String([10,0])
 let isGripping = false
 
 document.addEventListener('mousedown', e=> {
@@ -125,14 +131,30 @@ document.addEventListener('mousedown', e=> {
 })
 document.addEventListener('mouseup', e=> {
   isGripping = false
+  strings.forEach(str => str.release())
   str.release()
 })
 document.addEventListener('mousemove', e => {
-  if (isGripping) str.grip(e.clientX, e.clientY)  
+  if (isGripping) {
+    strings.forEach(str => {
+      if (e.movementX > 0) {
+        if (e.clientX >= str.pos[0]) {
+          str.grip(e.clientX, e.clientY)
+        }
+      } else {
+        if (e.clientX <= str.pos[0]) {
+          str.grip(e.clientX, e.clientY)
+        }
+      }
+        
+        
+    })
+  }
 })
 
 function loop() {
-  str.update()
+  strings.forEach(str => str.update())
+
   requestAnimationFrame(loop)
 }
 
