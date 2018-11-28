@@ -8,17 +8,11 @@ const $string = document.getElementsByClassName('string')[0]
 
 const $scene = document.getElementById('scene')
 
-console.log($scene)
 
 const tension = (x, flexibility = 1.5) => {
   const sign = Math.sign(x)
   const mag = Math.abs(x)
   return Math.sqrt(mag) * sign * flexibility
-}
-
-const mapToSin = ( x, total) => {
-  const complete = Math.PI / 2
-  return Math.sin((x / total) * complete)
 }
 
 class String {
@@ -125,32 +119,49 @@ for (let i = 1; i <= STRINGS_COUNT; i++) {
 }
 const str = new String([10,0])
 let isGripping = false
+let startX = 0
 
-document.addEventListener('mousedown', e=> {
+
+const onMouseDown = e=> {
+  console.log(e)
+  let X = e.touches ? e.touches[0].pageX : e.clientX
+  startX = X
   isGripping = true
-})
-document.addEventListener('mouseup', e=> {
+}
+
+const onMouseUp = e=> {
   isGripping = false
   strings.forEach(str => str.release())
-  str.release()
-})
-document.addEventListener('mousemove', e => {
+}
+
+const onMouseMove = e => {
+  let X = e.touches ? e.touches[0].pageX : e.clientX
+  let Y = e.touches ? e.touches[0].pageX : e.clientY
   if (isGripping) {
     strings.forEach(str => {
       if (e.movementX > 0) {
-        if (e.clientX >= str.pos[0]) {
-          str.grip(e.clientX, e.clientY)
+        console.log('right')
+        if (X >= str.pos[0] && str.pos[0] > startX) {
+          str.grip(X, Y)
         }
-      } else {
-        if (e.clientX <= str.pos[0]) {
-          str.grip(e.clientX, e.clientY)
+      } else if (e.movementX < 0) {
+        console.log('left')
+        if (X <= str.pos[0] && str.pos[0] < startX) {
+          str.grip(X, Y)
         }
       }
         
         
     })
   }
-})
+}
+
+document.addEventListener('mousedown', onMouseDown) 
+document.addEventListener('touchstart', onMouseDown) 
+document.addEventListener('mouseup', onMouseUp)
+document.addEventListener('touchend', onMouseDown) 
+document.addEventListener('mousemove', onMouseMove)
+document.addEventListener('touchmove', onMouseDown) 
 
 function loop() {
   strings.forEach(str => str.update())
