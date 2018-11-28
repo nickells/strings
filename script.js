@@ -58,9 +58,6 @@ class String {
   
   release() {
     this.gripping = false
-    
-    // let rest = [
-    // if (this.contact[0] > 
   }
   
   update(){
@@ -83,10 +80,6 @@ class String {
       
       this.acc = [accX, accY]
 
-      // We made it over the center so lets reduce the acceleration
-      if (Math.sign(this.vel[0]) !== Math.sign(this.vel[0] + this.acc[0])) {
-        this.cycles += 1
-      }
       this.vel[0] += this.acc[0]
       this.vel[1] += this.acc[1]
       
@@ -96,9 +89,7 @@ class String {
       this.contact[0] += this.vel[0]
       this.contact[1] += this.vel[1]
     }
-    else {
-      this.cycles = 1
-    }
+
     this.render() 
   }
   
