@@ -10,8 +10,7 @@ const $scene = document.getElementById('scene')
 
 console.log($scene)
 
-const tension = x => {
-  const K = 3
+const tension = (x, K = 3) => {
   const sign = Math.sign(x)
   const mag = Math.abs(x)
   return Math.sqrt(mag) * sign * K
@@ -61,6 +60,8 @@ class String {
   }
   
   grip(x,y) {
+    this.acc = [0, 0]
+    this.vel = [0, 0]
     if (!this.gripping) this.gripping = true
     const diffX = x - this.pos[0]
     const diffY = y - this.pos[1]
@@ -77,15 +78,21 @@ class String {
   update(){
     if (!this.gripping) {
       this.releasingTick += 1
-      const dirX = Math.sign(this.rest[0] - this.contact[0])
-      const dirY = Math.sign(this.rest[1] - this.contact[1])
       
-      let accX = tension(this.rest[0] - this.contact[0]) / this.releasingTick
-      let accY = tension(this.rest[1] - this.contact[1])
+      let dx = this.rest[0] - this.contact[0]
+      let dy = this.rest[1] - this.contact[1]
       
+      const dirX = Math.sign(dx)
+      const dirY = Math.sign(dy)
+    
+      
+      let K = 0.01
+            
+      let accX = 0.5 * K * Math.pow(dx, 2) * dirX
+      let accY = 0
       
       this.acc = [accX, accY]
-      console.log(this.acc)
+      // console.log(this.acc)
       this.vel[0] += this.acc[0]
       this.vel[1] += this.acc[1]
       
