@@ -91,11 +91,17 @@ class String {
       let accX = 0.5 * K * Math.pow(dx, 2) * dirX
       let accY = 0
       
+      
       this.acc = [accX, accY]
-      // console.log(this.acc)
+
+      // We made it over the center so lets reduce the acceleration
+      if (Math.sign(this.vel[0]) !== Math.sign(this.vel[0] + this.acc[0])) {
+        console.log('flop')
+      }
       this.vel[0] += this.acc[0]
       this.vel[1] += this.acc[1]
       
+  
       this.contact[0] += this.vel[0]
       this.contact[1] += this.vel[1]
     }
