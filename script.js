@@ -10,7 +10,7 @@ const $scene = document.getElementById('scene')
 
 console.log($scene)
 
-const tension = (x, flexibility = 3) => {
+const tension = (x, flexibility = 1.5) => {
   const sign = Math.sign(x)
   const mag = Math.abs(x)
   return Math.sqrt(mag) * sign * flexibility
@@ -35,8 +35,8 @@ class String {
      
      this.top = document.createElementNS("http://www.w3.org/2000/svg", 'line')
      this.bottom = document.createElementNS("http://www.w3.org/2000/svg", 'line')
-     this.top.style = "stroke:rgb(0,0,255);stroke-width:2"
-     this.bottom.style = "stroke:rgb(255,0,0);stroke-width:2"
+     this.top.style = "stroke:rgb(0,0,0);stroke-width:2"
+     this.bottom.style = "stroke:rgb(0,0,0);stroke-width:2"
 
      this.render()
      
@@ -64,8 +64,8 @@ class String {
     this.vel = [0, 0]
     if (!this.gripping) this.gripping = true
     const diffX = x - this.pos[0]
-    const diffY = y - this.pos[1]
-    this.contact = [tension(diffX), diffY]
+    const diffY = y - (this.length / 2)
+    this.contact = [tension(diffX), tension(diffY)]
   }
   
   release() {
@@ -86,11 +86,12 @@ class String {
       const dirY = Math.sign(dy)
     
       
-      let K = 0.01 * (1 / Math.pow(this.cycles, 2))
+      let K = 0.08
             
       let accX = (0.5 * K * Math.pow(dx, 2) ) * dirX
-      let accY = 0
+      let accY = (0.5 * K * Math.pow(dy, 2) ) * dirY
       
+      const fr = 0.97
       
       this.acc = [accX, accY]
 
@@ -101,7 +102,9 @@ class String {
       this.vel[0] += this.acc[0]
       this.vel[1] += this.acc[1]
       
-      console.log(this.vel[0])
+      this.vel[0] *= fr
+      this.vel[1] *= fr
+      
       this.contact[0] += this.vel[0]
       this.contact[1] += this.vel[1]
     }
