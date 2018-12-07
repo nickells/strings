@@ -74,7 +74,7 @@ class String {
       const dirX = Math.sign(dx)
       const dirY = Math.sign(dy)
     
-      
+
       let K = 0.08
             
       let accX = (0.5 * K * Math.pow(dx, 2) ) * dirX
