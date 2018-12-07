@@ -19,6 +19,8 @@ class String {
      this.gripping = false
      this.rest = [...this.contact] // initially
      
+     this.gripPoint = [0, 0]
+     
      this.cycles = 1
      
      this.top = document.createElementNS("http://www.w3.org/2000/svg", 'line')
@@ -55,6 +57,7 @@ class String {
     const diffX = x - this.pos[0]
     const diffY = y - this.pos[1]
     this.contact = [tension(diffX), diffY]
+    this.gripPoint = [...this.contact]
   }
   
   release() {
@@ -63,7 +66,6 @@ class String {
   
   update(){
     if (!this.gripping) {
-      const fr = 0.9
       
       let dx = this.rest[0] - this.contact[0]
       let dy = this.rest[1] - this.contact[1]
@@ -75,19 +77,18 @@ class String {
       
       let K = 0.08
             
-      let accX = (0.5 * K * Math.pow(dx, 2) ) * dirX * fr
-      console.log(accX)
+      let accX = (0.5 * K * Math.pow(dx, 2) ) * dirX
       let accY = 0
       
+      const fr = 0.9
       
       this.acc = [accX, accY]
-
-      this.vel[0] *= fr
-      this.vel[1] *= fr
-      
       
       this.vel[0] += this.acc[0]
       this.vel[1] += this.acc[1]
+      
+      this.vel[0] *= fr
+      this.vel[1] *= fr
       
       
       this.contact[0] += this.vel[0]
@@ -99,7 +100,7 @@ class String {
   
 }
 
-const STRINGS_COUNT = 2
+const STRINGS_COUNT = 20
 const w = 500
 const int = w / (STRINGS_COUNT -1)
 const strings = []
