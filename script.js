@@ -34,6 +34,7 @@ class String {
   }
   
   render(){
+      
      this.top.setAttribute('x1', this.pos[0])
      this.top.setAttribute('y1', this.pos[1])
 
@@ -62,6 +63,7 @@ class String {
   
   update(){
     if (!this.gripping) {
+      const fr = 0.9
       
       let dx = this.rest[0] - this.contact[0]
       let dy = this.rest[1] - this.contact[1]
@@ -73,18 +75,20 @@ class String {
       
       let K = 0.08
             
-      let accX = (0.5 * K * Math.pow(dx, 2) ) * dirX
+      let accX = (0.5 * K * Math.pow(dx, 2) ) * dirX * fr
+      console.log(accX)
       let accY = 0
       
-      const fr = 0.97
       
       this.acc = [accX, accY]
 
+      this.vel[0] *= fr
+      this.vel[1] *= fr
+      
+      
       this.vel[0] += this.acc[0]
       this.vel[1] += this.acc[1]
       
-      this.vel[0] *= fr
-      this.vel[1] *= fr
       
       this.contact[0] += this.vel[0]
       this.contact[1] += this.vel[1]
@@ -95,14 +99,13 @@ class String {
   
 }
 
-const STRINGS_COUNT = 10
+const STRINGS_COUNT = 2
 const w = 500
-const int = w / STRINGS_COUNT
+const int = w / (STRINGS_COUNT -1)
 const strings = []
-for (let i = 1; i <= STRINGS_COUNT; i++) {
+for (let i = 0; i < STRINGS_COUNT; i++) {
   strings.push(new String([int * i, 0]))
 }
-const str = new String([10,0])
 let isGripping = false
 let startX = 0
 
@@ -115,7 +118,7 @@ const onMouseDown = e=> {
 
 const onMouseUp = e=> {
   isGripping = false
-  strings.forEach(str => str.release())
+  strings.forEach(str => str.gripping && str.release())
 }
 
 const onMouseMove = e => {
