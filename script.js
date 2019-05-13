@@ -80,6 +80,9 @@ class String {
       let accX = (0.5 * K * Math.pow(dx, 2) ) * dirX
       let accY = 0
       
+      // if (dx === 0) return
+      console.log(dx, accX)
+      
       const fr = 0.9
       
       this.acc = [accX, accY]
