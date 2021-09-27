@@ -76,6 +76,7 @@ class String {
     
 
       let K = 0.08
+      
             
       let accX = (0.5 * K * Math.pow(dx, 2) ) * dirX
       let accY = 0
@@ -86,7 +87,7 @@ class String {
       const fr = 0.9
       
       this.acc = [accX, accY]
-      
+            
       this.vel[0] += this.acc[0]
       this.vel[1] += this.acc[1]
       
@@ -103,7 +104,7 @@ class String {
   
 }
 
-const STRINGS_COUNT = 20
+const STRINGS_COUNT = 3
 const w = 500
 const int = w / (STRINGS_COUNT -1)
 const strings = []
