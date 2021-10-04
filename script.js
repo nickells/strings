@@ -69,8 +69,7 @@ class String {
       
       let dx = this.rest[0] - this.contact[0]
       let dy = this.rest[1] - this.contact[1]
-      
-      
+            
       const dirX = Math.sign(dx)
       const dirY = Math.sign(dy)
     
@@ -79,10 +78,8 @@ class String {
       
             
       let accX = (0.5 * K * Math.pow(dx, 2) ) * dirX
+      console.log(accX)
       let accY = 0
-      
-      // if (dx === 0) return
-      console.log(dx, accX)
       
       const fr = 0.9
       
@@ -104,7 +101,7 @@ class String {
   
 }
 
-const STRINGS_COUNT = 3
+const STRINGS_COUNT = 15
 const w = 500
 const int = w / (STRINGS_COUNT -1)
 const strings = []
